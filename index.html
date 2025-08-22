@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ritual Meme Gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+            background: 
+                radial-gradient(ellipse at top right, rgba(255, 105, 180, 0.1) 0%, transparent 40%),
+                radial-gradient(ellipse at bottom left, rgba(138, 43, 226, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 2px 2px, rgba(0, 0, 0, 0.02) 1px, transparent 0);
+            background-size: 100% 100%, 100% 100%, 30px 30px;
+            background-color: #fafafa;
+            min-height: 100vh;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            padding: 0 20px;
+            z-index: 1000;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #1a1a1a;
+        }
+
+        .ritual-symbol {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #ff69b4, #8a2be2);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 14px;
+        }
+
+        .header {
+            text-align: center;
+            margin: 80px 0 60px;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 200px;
+            background: 
+                radial-gradient(circle, rgba(255, 105, 180, 0.2) 0%, rgba(138, 43, 226, 0.1) 50%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            letter-spacing: -0.03em;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #666;
+            font-weight: 400;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 60px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .form-group.handle-group {
+            flex: 0 0 180px;
+        }
+
+        .form-group.submit-group {
+            flex: 0 0 auto;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid rgba(0, 0, 0, 0.08);
+            border-radius: 16px;
+            color: #1a1a1a;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #ff69b4;
+            box-shadow: 0 0 0 4px rgba(255, 105, 180, 0.1);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        .form-group input::placeholder {
+            color: #999;
+            font-weight: 400;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);
+            border: none;
+            border-radius: 16px;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 16px 32px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            height: 56px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #ff69b4 0%, #8a2be2 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(255, 105, 180, 0.3);
+        }
+
+        .filter-section {
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .filter-badge {
+            background: rgba(255, 105, 180, 0.1);
+            color: #8a2be2;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 2px solid rgba(255, 105, 180, 0.2);
+        }
+
+        .clear-btn {
+            background: rgba(0, 0, 0, 0.05);
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            color: #666;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .clear-btn:hover {
+            background: rgba(0, 0, 0, 0.1);
+            color: #1a1a1a;
+        }
+
+        .winner-section {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(0, 0, 0, 0.06);
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+        }
+
+        .winner-section h3 {
+            color: #666;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .meme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+        }
+
+        .meme-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(0, 0, 0, 0.06);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+        }
+
+        .meme-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+            border-color: rgba(255, 105, 180, 0.3);
+        }
+
+        .meme-image {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: #666;
+            position: relative;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .meme-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .meme-placeholder {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .meme-placeholder-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #ff69b4, #8a2be2);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meme-content {
+            padding: 25px;
+        }
+
+        .meme-text {
+            font-size: 1.1rem;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .meme-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .meme-footer-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .like-button {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 2px solid rgba(0, 0, 0, 0.08);
+            border-radius: 20px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .like-button:hover {
+            background: rgba(255, 105, 180, 0.1);
+            border-color: rgba(255, 105, 180, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .like-button.liked {
+            background: linear-gradient(135deg, #ff69b4, #8a2be2);
+            color: white;
+            border-color: transparent;
+        }
+
+        .like-icon {
+            font-size: 1rem;
+            transition: transform 0.2s ease;
+        }
+
+        .like-button:hover .like-icon {
+            transform: translateY(-2px);
+        }
+
+        .like-count {
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .meme-handle {
+            background: linear-gradient(135deg, #ff69b4, #8a2be2);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 16px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .meme-handle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(255, 105, 180, 0.3);
+        }
+
+        .meme-date {
+            color: #999;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 80px 20px;
+            color: #666;
+            grid-column: 1 / -1;
+        }
+
+        .file-upload-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-upload-input {
+            position: absolute;
+            left: -9999px;
+            opacity: 0;
+        }
+
+        .file-upload-button {
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid rgba(0, 0, 0, 0.08);
+            border-radius: 16px;
+            color: #666;
+            padding: 16px 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+            font-weight: 500;
+            width: 100%;
+            text-align: left;
+        }
+
+        .file-upload-button:hover {
+            border-color: #ff69b4;
+            color: #1a1a1a;
+            background: rgba(255, 255, 255, 1);
+        }
+
+        .file-name {
+            color: #999;
+            font-weight: 400;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            .header {
+                margin: 40px 0 60px;
+            }
+
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .form-row {
+                flex-direction: column;
+            }
+
+            .form-group.handle-group,
+            .form-group.submit-group {
+                flex: 1;
+                width: 100%;
+            }
+
+            .meme-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-container {
+                padding: 25px;
+            }
+
+            .winner-section {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-bar">
+        <div class="nav-logo">
+            <div class="ritual-symbol">◆</div>
+            RITUAL
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Ritual Meme Gallery</h1>
+            <p>Ritualist, share your meme (link or upload) with your @handle</p>
+        </div>
+
+        <div class="form-container">
+            <div class="form-row">
+                <div class="form-group handle-group">
+                    <input type="text" id="handleInput" placeholder="@handle" required>
+                </div>
+                <div class="form-group">
+                    <input type="url" id="imageUrl" placeholder="https://...image.jpg/png/gif/webp">
+                </div>
+                <div class="form-group">
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="fileInput" class="file-upload-input" accept="image/*">
+                        <div class="file-upload-button" onclick="document.getElementById('fileInput').click();">
+                            Choose File | <span class="file-name" id="fileName">No file selected</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group submit-group">
+                    <button type="button" class="submit-btn" id="submitBtn">Submit</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="winner-section">
+            <h3>No winners yet.</h3>
+        </div>
+
+        <div class="filter-section" id="filterSection" style="display: none;">
+            <span class="filter-badge" id="filterBadge">Showing memes by @handle</span>
+            <button class="clear-btn" id="clearFilter">Clear</button>
+        </div>
+
+        <div class="meme-grid" id="memeGrid">
+            <!-- Sample memes -->
+            <div class="meme-card">
+                <div class="meme-image">
+                    <div class="meme-placeholder">
+                        <div class="meme-placeholder-icon">🔮</div>
+                        <div style="font-weight: 600; color: #1a1a1a; margin-bottom: 8px;">Ritual AI Infrastructure</div>
+                        <div style="font-size: 0.9rem; color: #666;">When you realize decentralized AI is actually happening</div>
+                    </div>
+                </div>
+                <div class="meme-content">
+                    <div class="meme-text">POV: You're building the future of AI with Ritual's infra stack 🚀</div>
+                    <div class="meme-footer">
+                        <span class="meme-handle">@ritualnet</span>
+                        <span class="meme-date">2d ago</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="meme-card">
+                <div class="meme-image">
+                    <div class="meme-placeholder">
+                        <div class="meme-placeholder-icon">⚡</div>
+                        <div style="font-weight: 600; color: #1a1a1a; margin-bottom: 8px;">Web3 Builders</div>
+                        <div style="font-size: 0.9rem; color: #666;">Discovering Ritual's modular AI approach</div>
+                    </div>
+                </div>
+                <div class="meme-content">
+                    <div class="meme-text">Me: I need AI in my dApp<br>Ritual: Say no more fam ✨</div>
+                    <div class="meme-footer">
+                        <span class="meme-handle">@web3builder</span>
+                        <span class="meme-date">1d ago</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="meme-card">
+                <div class="meme-image">
+                    <div class="meme-placeholder">
+                        <div class="meme-placeholder-icon">🧠</div>
+                        <div style="font-weight: 600; color: #1a1a1a; margin-bottom: 8px;">AI Researchers</div>
+                        <div style="font-size: 0.9rem; color: #666;">When Ritual drops new ML primitives</div>
+                    </div>
+                </div>
+                <div class="meme-content">
+                    <div class="meme-text">Traditional AI: Centralized chaos<br>Ritual AI: Decentralized harmony 🎵</div>
+                    <div class="meme-footer">
+                        <span class="meme-handle">@airesearcher</span>
+                        <span class="meme-date">3h ago</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let memes = [
+            {
+                id: 1,
+                handle: "@ritualnet",
+                text: "POV: You're building the future of AI with Ritual's infra stack 🚀",
+                imageUrl: null,
+                timestamp: "2d ago"
+            },
+            {
+                id: 2,
+                handle: "@web3builder",
+                text: "Me: I need AI in my dApp\nRitual: Say no more fam ✨",
+                imageUrl: null,
+                timestamp: "1d ago"
+            },
+            {
+                id: 3,
+                handle: "@airesearcher",
+                text: "Traditional AI: Centralized chaos\nRitual AI: Decentralized harmony 🎵",
+                imageUrl: null,
+                timestamp: "3h ago"
+            }
+        ];
+
+        let filteredMemes = [...memes];
+        let currentFilter = null;
+
+        function renderMemes() {
+            const grid = document.getElementById('memeGrid');
+            
+            if (filteredMemes.length === 0) {
+                grid.innerHTML = `<div class="no-results">No memes found for this handle.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filteredMemes.map(meme => `
+                <div class="meme-card">
+                    <div class="meme-image">
+                        ${meme.imageUrl ? 
+                            `<img src="${meme.imageUrl}" alt="Meme image">` :
+                            `<div class="meme-placeholder">
+                                <div class="meme-placeholder-icon">🎭</div>
+                                <div style="font-weight: 600; color: #1a1a1a; margin-bottom: 8px;">Ritual Meme</div>
+                                <div style="font-size: 0.9rem; color: #666;">Epic meme content from ${meme.handle}</div>
+                            </div>`
+                        }
+                    </div>
+                    <div class="meme-content">
+                        <div class="meme-text">${meme.text.replace(/\n/g, '<br>')}</div>
+                        <div class="meme-footer">
+                            <span class="meme-handle">${meme.handle}</span>
+                            <span class="meme-date">${meme.timestamp}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterMemes(handle) {
+            currentFilter = handle;
+            filteredMemes = handle ? memes.filter(meme => meme.handle.toLowerCase() === handle.toLowerCase()) : [...memes];
+            
+            const filterSection = document.getElementById('filterSection');
+            const filterBadge = document.getElementById('filterBadge');
+            
+            if (handle) {
+                filterSection.style.display = 'flex';
+                filterBadge.textContent = `Showing memes by ${handle}`;
+            } else {
+                filterSection.style.display = 'none';
+            }
+            
+            renderMemes();
+        }
+
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const fileName = document.getElementById('fileName');
+            if (e.target.files.length > 0) {
+                fileName.textContent = e.target.files[0].name;
+                fileName.style.color = '#1a1a1a';
+                fileName.style.fontWeight = '500';
+            } else {
+                fileName.textContent = 'No file selected';
+                fileName.style.color = '#999';
+                fileName.style.fontWeight = '400';
+            }
+        });
+
+        document.getElementById('submitBtn').addEventListener('click', function() {
+            const handleInput = document.getElementById('handleInput');
+            const imageUrl = document.getElementById('imageUrl');
+            const fileInput = document.getElementById('fileInput');
+            
+            const handle = handleInput.value.trim();
+            if (!handle) {
+                alert('Please enter a handle');
+                return;
+            }
+            
+            const formattedHandle = handle.startsWith('@') ? handle : '@' + handle;
+            
+            let memeImageUrl = imageUrl.value.trim();
+            
+            // Handle file upload (in a real app, you'd upload to a server)
+            if (fileInput.files.length > 0 && !memeImageUrl) {
+                const file = fileInput.files[0];
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    addMeme(formattedHandle, e.target.result);
+                };
+                reader.readAsDataURL(file);
+                return;
+            }
+            
+            addMeme(formattedHandle, memeImageUrl || null);
+        });
+
+        function addMeme(handle, imageUrl) {
+            const newMeme = {
+                id: Date.now(),
+                handle: handle,
+                text: `New epic meme from ${handle} 🔥\n\nBuilding with Ritual is next level! 🚀`,
+                imageUrl: imageUrl,
+                timestamp: 'now'
+            };
+            
+            memes.unshift(newMeme);
+            
+            // If we're currently filtering, update the filter
+            if (currentFilter && currentFilter.toLowerCase() === handle.toLowerCase()) {
+                filteredMemes.unshift(newMeme);
+            } else if (!currentFilter) {
+                filteredMemes = [...memes];
+            }
+            
+            renderMemes();
+            
+            // Clear form
+            document.getElementById('handleInput').value = '';
+            document.getElementById('imageUrl').value = '';
+            document.getElementById('fileInput').value = '';
+            document.getElementById('fileName').textContent = 'No file selected';
+            document.getElementById('fileName').style.color = '#999';
+            document.getElementById('fileName').style.fontWeight = '400';
+            
+            // Show success
+            const btn = document.getElementById('submitBtn');
+            const originalText = btn.textContent;
+            btn.textContent = '✅ Added!';
+            btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+            
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.background = 'linear-gradient(135deg, #1a1a1a 0%, #333 100%)';
+            }, 2000);
+        }
+
+        document.getElementById('clearFilter').addEventListener('click', function() {
+            filterMemes(null);
+        });
+
+        // Handle filtering when clicking on meme handles
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('meme-handle')) {
+                const handle = e.target.textContent;
+                filterMemes(handle);
+            }
+        });
+
+        // Initial render
+        renderMemes();
+    </script>
+</body>
+</html>
